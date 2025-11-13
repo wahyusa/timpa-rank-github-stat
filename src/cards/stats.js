@@ -192,6 +192,10 @@ const getStyles = ({
       font: 800 24px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${textColor};
       animation: scaleInAnimation 0.3s ease-in-out forwards;
     }
+    .rank-text-small {
+      font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif;
+      fill: ${textColor};
+    }
     .rank-percentile-header {
       font-size: 14px;
     }
@@ -559,26 +563,15 @@ const renderStatsCard = (stats, options = {}) => {
           })">
         <circle class="rank-circle-rim" cx="-10" cy="8" r="40" />
         <circle class="rank-circle" cx="-10" cy="8" r="40" />
-<g class="rank-text">
-                    <text
-            x="-10"
-            y="12"
-            text-anchor="middle"
-            class="rank-text"
-          >
+<g transform="translate(0, 5)">
+                    <text x="-10" y="0" text-anchor="middle" class="rank-text">
             SS
           </text>
           
-                    <text
-            x="-10"
-            y="30"
-            text-anchor="middle"
-            style="font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${textColor};"
-          >
+                    <text x="-10" y="20" text-anchor="middle" class="rank-text-small">
             (Actual: ${rank?.level})
           </text>
-        </g>
-      </g>`;
+        </g>`;
 
   // Accessibility Labels
   const labels = Object.keys(STATS)
