@@ -583,7 +583,7 @@ const renderStatsCard = (stats, options = {}) => {
     <linearGradient id="goldEdge" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFACD"/>
       <stop offset="40%" stop-color="red"/>
-      <stop offset="70%" stop-color="#FFFACD"/>
+      <stop offset="70%" stop-color="gold"/>
       <stop offset="100%" stop-color="red"/>
     </linearGradient>
   </defs>
