@@ -609,7 +609,7 @@ const renderStatsCard = (stats, options = {}) => {
       <feMergeNode in="SourceGraphic"/>
     </feMerge>
   </filter>
-  </g></g>`;
+  </g>`;
 
   // Accessibility Labels
   const labels = Object.keys(STATS)
