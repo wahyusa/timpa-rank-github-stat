@@ -562,7 +562,7 @@ const renderStatsCard = (stats, options = {}) => {
             height / 2 - 50
           })">
         <circle class="rank-circle-rim" cx="-10" cy="8" r="40" />
-        <circle class="rank-circle" cx="-10" cy="8" r="40" /><g><text x="-10" y="0" text-anchor="middle" class="rank-text">SS</text>
+        <circle class="rank-circle" cx="-10" cy="8" r="40" /><g class="rank-text">SS
         <text x="-10" y="20" text-anchor="middle" class="rank-text-small">(Actual: ${rank?.level})</text></g></g>`;
 
   // Accessibility Labels
