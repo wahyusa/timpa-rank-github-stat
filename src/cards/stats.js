@@ -568,8 +568,12 @@ const renderStatsCard = (stats, options = {}) => {
   // Conditionally rendered elements
   const rankCircle = hide_rank
     ? ""
-    : `
-      <defs>
+    : `<g data-testid="rank-circle"
+          transform="translate(${calculateRankXTranslation()}, ${
+            height / 2 - 50
+          })">
+
+                <defs>
     <!-- Added: gold gradient for premium look -->
     <radialGradient id="goldShine" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#FFF8DC"/>
@@ -582,10 +586,7 @@ const renderStatsCard = (stats, options = {}) => {
       <stop offset="100%" stop-color="#DAA520"/>
     </linearGradient>
   </defs>
-    <g data-testid="rank-circle"
-          transform="translate(${calculateRankXTranslation()}, ${
-            height / 2 - 50
-          })">
+  
        <!-- Updated: add glowing outer rim -->
   <circle cx="-10" cy="8" r="46" fill="none" stroke="url(#goldEdge)" stroke-width="8" opacity="0.3" filter="url(#glow)" />
 
