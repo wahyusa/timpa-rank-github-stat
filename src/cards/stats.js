@@ -568,13 +568,47 @@ const renderStatsCard = (stats, options = {}) => {
   // Conditionally rendered elements
   const rankCircle = hide_rank
     ? ""
-    : `<g data-testid="rank-circle"
+    : `
+      <defs>
+    <!-- Added: gold gradient for premium look -->
+    <radialGradient id="goldShine" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF8DC"/>
+      <stop offset="40%" stop-color="#FFD700"/>
+      <stop offset="100%" stop-color="#B8860B"/>
+    </radialGradient>
+    <linearGradient id="goldEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFACD"/>
+      <stop offset="50%" stop-color="#FFD700"/>
+      <stop offset="100%" stop-color="#DAA520"/>
+    </linearGradient>
+  </defs>
+    <g data-testid="rank-circle"
           transform="translate(${calculateRankXTranslation()}, ${
             height / 2 - 50
           })">
-        <circle class="rank-circle-rim" cx="-10" cy="8" r="40" />
-        <circle class="rank-circle" cx="-10" cy="8" r="40" /><g><text x="-5" y="3" text-anchor="middle" class="rank-text">SS</text>
-        <text x="-7" y="7" text-anchor="middle" class="rank-text-small">${rank?.level}</text></g></g>`;
+       <!-- Updated: add glowing outer rim -->
+  <circle cx="-10" cy="8" r="46" fill="none" stroke="url(#goldEdge)" stroke-width="8" opacity="0.3" filter="url(#glow)" />
+
+  <!-- Updated: gold embossed rim -->
+  <circle class="rank-circle-rim" cx="-10" cy="8" r="40" stroke="url(#goldEdge)" stroke-width="6" fill="url(#goldShine)" opacity="0.4" />
+
+  <!-- Updated: progress circle with metallic gradient -->
+  <circle class="rank-circle" cx="-10" cy="8" r="40" stroke="url(#goldEdge)" stroke-dasharray="251.327" stroke-dashoffset="125.663" stroke-width="6" stroke-linecap="round" fill="none" transform="rotate(-90,-10,8)" filter="drop-shadow(0px 0px 4px rgba(255,215,0,0.7))" />
+
+  <!-- Updated: add glowing text shadow for SS -->
+  <text x="-5" y="3" text-anchor="middle" class="rank-text" style="fill:url(#goldEdge); filter: drop-shadow(0 0 2px #FFD700); font-weight:900; font-size:26px;">SS</text>
+  
+  <text x="-7" y="7" text-anchor="middle" class="rank-text-small">${rank?.level}</text>
+
+    <!-- Added: glow filter for gold shine effect -->
+  <filter id="glow">
+    <feGaussianBlur stdDeviation="3.5" result="coloredBlur"/>
+    <feMerge>
+      <feMergeNode in="coloredBlur"/>
+      <feMergeNode in="SourceGraphic"/>
+    </feMerge>
+  </filter>
+  </g></g>`;
 
   // Accessibility Labels
   const labels = Object.keys(STATS)
