@@ -582,8 +582,9 @@ const renderStatsCard = (stats, options = {}) => {
     </radialGradient>
     <linearGradient id="goldEdge" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFACD"/>
-      <stop offset="50%" stop-color="#FFD700"/>
-      <stop offset="100%" stop-color="#DAA520"/>
+      <stop offset="40%" stop-color="red"/>
+      <stop offset="70%" stop-color="#FFFACD"/>
+      <stop offset="100%" stop-color="red"/>
     </linearGradient>
   </defs>
   
@@ -597,7 +598,7 @@ const renderStatsCard = (stats, options = {}) => {
   <circle class="rank-circle" cx="-10" cy="8" r="40" stroke="url(#goldEdge)" stroke-dasharray="251.327" stroke-dashoffset="125.663" stroke-width="6" stroke-linecap="round" fill="none" transform="rotate(-90,-10,8)" filter="drop-shadow(0px 0px 4px rgba(255,215,0,0.7))" />
 
   <!-- Updated: add glowing text shadow for SS -->
-  <text x="-5" y="3" text-anchor="middle" class="rank-text" style="fill:url(#goldEdge); filter: drop-shadow(0 0 2px #FFD700); font-weight:900; font-size:26px;">SS</text>
+  <text x="-5" y="3" text-anchor="middle" class="rank-text" style="fill:url(#goldEdge); font-weight:900; font-size:26px;">SS</text>
   
   <text x="-7" y="7" text-anchor="middle" class="rank-text-small">${rank?.level}</text>
 
