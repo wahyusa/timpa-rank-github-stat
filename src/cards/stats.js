@@ -559,9 +559,25 @@ const renderStatsCard = (stats, options = {}) => {
           })">
         <circle class="rank-circle-rim" cx="-10" cy="8" r="40" />
         <circle class="rank-circle" cx="-10" cy="8" r="40" />
-        <g class="rank-text">
-          ${rankIcon(rank_icon, rank?.level, rank?.percentile)}
-        </g>
+<g class="rank-text">
+                    <text
+            x="-10"
+            y="12"
+            text-anchor="middle"
+            class="rank-text"
+          >
+            SS
+          </text>
+          
+                    <text
+            x="-10"
+            y="30"
+            text-anchor="middle"
+            style="font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${textColor};"
+          >
+            (Actual: ${rank?.level})
+          </text>
+        </g>
       </g>`;
 
   // Accessibility Labels
