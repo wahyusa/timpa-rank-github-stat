@@ -149,7 +149,9 @@ const getProgressAnimation = ({ progress }) => {
         stroke-dashoffset: ${calculateCircleProgress(0)};
       }
       to {
-        stroke-dashoffset: ${calculateCircleProgress(progress)};
+        /* stroke-dashoffset: ${calculateCircleProgress(progress)}; */
+        /* Auto fill 100% circle rank */
+        stroke-dashoffset: 99.99528930548423;
       }
     }
   `;
@@ -189,7 +191,8 @@ const getStyles = ({
       animation: fadeInAnimation 0.3s ease-in-out forwards;
     }
     .rank-text {
-      font: 800 24px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${textColor};
+      /* font: 800 24px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${textColor}; */
+      font: 800 24px 'Segoe UI', Ubuntu, Sans-Serif; fill: goldenrod;
       animation: scaleInAnimation 0.3s ease-in-out forwards;
     }
     .rank-text-small {
@@ -211,13 +214,15 @@ const getStyles = ({
     }
 
     .rank-circle-rim {
-      stroke: ${ringColor};
+      /* stroke: ${ringColor};  */
+      stroke: gold;
       fill: none;
       stroke-width: 6;
       opacity: 0.2;
     }
     .rank-circle {
-      stroke: ${ringColor};
+      /* stroke: ${ringColor}; */
+      stroke: gold;
       stroke-dasharray: 250;
       fill: none;
       stroke-width: 6;
@@ -563,7 +568,7 @@ const renderStatsCard = (stats, options = {}) => {
           })">
         <circle class="rank-circle-rim" cx="-10" cy="8" r="40" />
         <circle class="rank-circle" cx="-10" cy="8" r="40" /><g><text x="-5" y="0" text-anchor="middle" class="rank-text">SS</text>
-        <text x="-5" y="20" text-anchor="middle" class="rank-text-small">(Actual: ${rank?.level})</text></g></g>`;
+        <text x="-10" y="20" text-anchor="middle" class="rank-text-small">(Actual: ${rank?.level})</text></g></g>`;
 
   // Accessibility Labels
   const labels = Object.keys(STATS)
