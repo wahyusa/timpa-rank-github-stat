@@ -53,3 +53,5 @@ But if you like this repo, then it's up to you to give stars or contribute that 
 ### Fun fact
 
 I am editing all this script in browser with GitHub UI 💀
+
+.
