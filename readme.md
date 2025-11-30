@@ -46,7 +46,7 @@ I plan to make this easier to configure, but the original repo itself doesn't of
 
 ## Credits
 
-Again, this is just a fork for **fun purposes**. Respect the original creator by giving **them** stars, not this repo, LOL.
+Again, this is just a fork for **fun purposes**. Respect the original creator by giving **them** stars and support, not this repo, LOL.
 
 But if you like this repo, then it's up to you to give stars or contribute that configurable system we talked about **above**.
 
