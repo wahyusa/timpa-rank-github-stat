@@ -38,7 +38,7 @@ The default environment key is `PAT_1` with the value your GitHub Token.
 
 ## Configuration
 
-IDK. You can follow the PDF file guide
+IDK. You can follow the [PDF file guide](https://github.com/wahyusa/timpa-rank-github-stat/blob/main/TUTOR.pdf)
 
 it points out exactly which lines should be changed or added if you want to modify the colors, etc.
 
